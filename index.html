@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>URL Path Converter</title>
+    <meta name="description" content="Convert between Windows paths and URL formats with SMB server support.">
+    <!-- Pico CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="container-fluid">
+        <ul>
+            <li><strong>URL Path Converter</strong></li>
+        </ul>
+        <ul>
+            <li>
+                <a href="#" id="theme-toggle" role="button" class="outline contrast">Switch To Light Mode</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <section>
+            <div class="grid">
+                <div>
+                    <label for="input-path">Input Path</label>
+                    <textarea id="input-path" placeholder="Paste path here (e.g. \\server\share\file)" rows="3"></textarea>
+                </div>
+            </div>
+            
+            <div class="grid settings-grid">
+                 <fieldset>
+                    <legend>Protocol Selection</legend>
+                    <label for="proto-none">
+                        <input type="radio" id="proto-none" name="mac-protocol" value="none">
+                        None (//)
+                    </label>
+                    <label for="proto-smb">
+                        <input type="radio" id="proto-smb" name="mac-protocol" value="smb" checked>
+                        smb://
+                    </label>
+                    <label for="proto-afp">
+                        <input type="radio" id="proto-afp" name="mac-protocol" value="afp">
+                        afp://
+                    </label>
+                </fieldset>
+                <div class="align-right">
+                     <!-- Future: Direction selector if needed, currently auto-detect/bidirectional logic in mind or simple one-way default -->
+                </div>
+            </div>
+
+            <div class="grid">
+                 <div>
+                    <label for="output-path">Converted Path</label>
+                    <textarea id="output-path" placeholder="Result will appear here..." rows="3" readonly></textarea>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div>
+                    <button id="copy-btn" class="secondary">Copy to Clipboard</button>
+                    <small id="copy-status" style="display: none; color: var(--ins-color);">Copied!</small>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <small>Simple URL Path Converter</small>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

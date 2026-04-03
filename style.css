@@ -1,0 +1,48 @@
+/* Custom styles for URL Path Converter */
+
+:root {
+    --font-family-monospace: 'Menlo', 'Consolas', 'Roboto Mono', 'Ubuntu Monospace', 'Noto Mono', 'Oxygen Mono', 'Liberation Mono', monospace, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Ensure textareas use monospace font for better path readability */
+textarea {
+    font-family: var(--font-family-monospace);
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+/* Align settings grid properly */
+.settings-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing);
+}
+
+.align-right {
+    text-align: right;
+}
+
+/* Success message styling */
+#copy-status {
+    margin-left: 1rem;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+#copy-status.visible {
+    opacity: 1;
+}
+
+/* Footer spacing */
+footer {
+    text-align: center;
+    padding-top: var(--spacing);
+    margin-top: auto;
+}
+
+/* Ensure full height flex column for footer stickiness if content is short */
+body > footer {
+    margin-top: var(--block-spacing-vertical);
+}
